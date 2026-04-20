@@ -1,0 +1,2580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real Achievers — Sales Presentation</title>
+  <meta name="description" content="The Authority Booster — a premium 90-day done-for-you authority program for top-producing real estate professionals. By Real Achievers, a Brand Bonjour company." />
+
+  <!-- Google Fonts: Cormorant Garamond + Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================
+       RESET & TOKENS
+    ============================================ */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      /* Brand greens */
+      --forest-deep:    #0F2922;
+      --forest-primary: #1A3C34;
+      --forest-mid:     #2D5A4E;
+      --forest-light:   #3D7A6B;
+
+      /* Brand golds */
+      --gold-rich:  #C9A84C;
+      --gold-mid:   #D4AF37;
+      --gold-light: #E8C97A;
+      --gold-pale:  #F5E9C8;
+
+      /* Neutrals */
+      --charcoal:   #1C1C1C;
+      --grey-mid:   #6B6B6B;
+      --cream:      #F8F4EF;
+      --off-white:  #FDF9F4;
+
+      /* Typefaces */
+      --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+      --font-body:    'Montserrat', system-ui, -apple-system, sans-serif;
+
+      /* Easing */
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    html, body {
+      background: var(--forest-deep);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      /* Allow Lenis smooth scroll on body */
+      min-height: 100vh;
+    }
+
+    /* Horizontal overflow guard moved to .deck so html stays as the
+       scroll container — required for position:sticky on .slide. */
+    .presentation, .deck {
+      overflow-x: clip;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    /* Selection */
+    ::selection { background: var(--gold-rich); color: var(--forest-deep); }
+
+    /* Scrollbar (Webkit) */
+    ::-webkit-scrollbar { width: 0; background: transparent; }
+
+    /* ============================================
+       LAYOUT: SCROLL SNAP + SLIDES
+    ============================================ */
+    .presentation {
+      width: 100%;
+    }
+
+    /* ============================================
+       DECK STACK LAYOUT
+       Each slide is sticky-pinned so the next slide
+       slides up and over the previous, creating a
+       stacked card / parallax deck effect with depth.
+    ============================================ */
+    .deck {
+      position: relative;
+      width: 100%;
+      perspective: 2200px;
+      perspective-origin: 50% 30%;
+    }
+
+    .slide {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      /* Generous padding on all 4 sides so the center content never crowds
+         the fixed header (top), footer/counter (bottom), brand-mark/cta
+         (corners) or dot-nav (right edge). */
+      padding:
+        clamp(7.5rem, 13vh, 10rem)        /* top — clears brand mark + topcta */
+        clamp(5rem, 8vw, 9rem)            /* right — clears dot nav */
+        clamp(7rem, 12vh, 9.5rem)         /* bottom — clears counter + scroll cue */
+        clamp(3rem, 7vw, 8rem);           /* left — symmetrical breathing room */
+      background: var(--forest-deep);
+      will-change: transform, filter, box-shadow;
+      transform-origin: center top;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      /* Top-edge shadow so each card casts onto the slide behind it
+         when it rises up. Layered shadows create depth: a soft wide
+         glow + a tighter dark band right at the leading edge + a
+         hairline gold rim that catches the eye. */
+      box-shadow:
+        0 -60px 80px -30px rgba(0, 0, 0, 0.65),
+        0 -20px 30px -15px rgba(0, 0, 0, 0.55),
+        0 -1px 0 0 rgba(201, 168, 76, 0.32);
+    }
+
+    /* Hero card sits at the bottom of the deck — no top shadow needed
+       (nothing behind it to cast onto). */
+    .slide:first-child {
+      box-shadow: none;
+    }
+
+    .slide-inner {
+      position: relative;
+      width: 100%;
+      max-width: 1280px;
+      max-height: 100%;
+      margin: 0 auto;
+      z-index: 2;
+      /* Allow content to shrink in flex parent so it never overflows
+         the slide's padding zone into the fixed header/footer. */
+      min-height: 0;
+    }
+
+    /* ============================================
+       TYPOGRAPHY
+    ============================================ */
+    .eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold-rich);
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 2.5rem;
+      height: 1px;
+      background: var(--gold-rich);
+      display: inline-block;
+    }
+
+    .display-xl {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(3rem, 8vw, 8rem);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+    }
+    .display-xl em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold-light);
+    }
+
+    .display-lg {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(2.2rem, 4.2vw, 4.2rem);
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+    }
+    .display-lg em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold-light);
+    }
+
+    .display-md {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: 1.05;
+      color: var(--cream);
+    }
+
+    .body-text {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: clamp(0.95rem, 1.05vw, 1.1rem);
+      line-height: 1.85;
+      color: rgba(248, 244, 239, 0.7);
+      max-width: 38rem;
+    }
+
+    .label {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-rich);
+    }
+
+    /* Reveal mask wrapper — initial state set by JS via gsap.set */
+    .reveal {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+    .reveal > span {
+      display: inline-block;
+      will-change: transform;
+    }
+    .fade-up {
+      will-change: opacity, transform;
+    }
+    /* JS-enabled state: hide before entrance animation */
+    .js-ready .fade-up { opacity: 0; transform: translateY(30px); }
+    .js-ready .reveal > span { transform: translateY(110%); }
+
+    /* ============================================
+       FIXED NAVIGATION
+    ============================================ */
+
+    /* Top progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: rgba(201, 168, 76, 0.12);
+      z-index: 100;
+    }
+    .progress-bar__fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-mid), var(--gold-light));
+      transition: width 0.4s var(--ease-out-quart);
+    }
+
+    /* Brand mark top-left */
+    .brand-mark {
+      position: fixed;
+      top: 2rem;
+      left: clamp(2rem, 4vw, 4rem);
+      z-index: 99;
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .brand-mark__name {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.4rem;
+      letter-spacing: 0.02em;
+      color: var(--cream);
+    }
+    .brand-mark__sub {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.55rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold-rich);
+      margin-top: 0.4rem;
+      padding-left: 0.05rem;
+    }
+
+    /* Top right menu CTA */
+    .top-cta {
+      position: fixed;
+      top: 2rem;
+      right: clamp(2rem, 4vw, 4rem);
+      z-index: 99;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .top-cta__label {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: rgba(248, 244, 239, 0.6);
+    }
+    /* Right side dot navigation */
+    .dot-nav {
+      position: fixed;
+      right: clamp(1.5rem, 3vw, 3rem);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 99;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    .dot-nav__dot {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+    }
+    .dot-nav__dot::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(201, 168, 76, 0.3);
+      transition: all 0.4s var(--ease-out-expo);
+    }
+    .dot-nav__dot:hover::before {
+      background: var(--gold-rich);
+      transform: scale(1.3);
+    }
+    .dot-nav__dot.is-active::before {
+      background: var(--gold-rich);
+      width: 8px;
+      height: 8px;
+      box-shadow: 0 0 0 4px rgba(201, 168, 76, 0.15);
+    }
+
+    /* Slide counter bottom right */
+    .slide-counter {
+      position: fixed;
+      bottom: 2rem;
+      right: clamp(2rem, 4vw, 4rem);
+      z-index: 99;
+      display: flex;
+      align-items: baseline;
+      gap: 0.8rem;
+      font-family: var(--font-display);
+      color: var(--cream);
+    }
+    .slide-counter__current {
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: var(--gold-light);
+      line-height: 1;
+      min-width: 2.5rem;
+      text-align: right;
+    }
+    .slide-counter__divider {
+      width: 1.5rem;
+      height: 1px;
+      background: rgba(201, 168, 76, 0.4);
+    }
+    .slide-counter__total {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: rgba(248, 244, 239, 0.5);
+      letter-spacing: 0.1em;
+    }
+
+    /* Scroll cue bottom left */
+    .scroll-cue {
+      position: fixed;
+      bottom: 2rem;
+      left: clamp(2rem, 4vw, 4rem);
+      z-index: 99;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(248, 244, 239, 0.5);
+      font-weight: 500;
+    }
+    .scroll-cue__line {
+      width: 2.5rem;
+      height: 1px;
+      background: var(--gold-rich);
+      position: relative;
+      overflow: hidden;
+    }
+    .scroll-cue__line::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--cream);
+      animation: scroll-cue 2.5s var(--ease-out-expo) infinite;
+    }
+    @keyframes scroll-cue {
+      0% { left: -100%; }
+      60% { left: 100%; }
+      100% { left: 100%; }
+    }
+
+    /* ============================================
+       BACKGROUND DECORATIONS (shared)
+    ============================================ */
+    .bg-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+      z-index: 1;
+    }
+    .bg-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.6) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .bg-glow {
+      position: absolute;
+      width: 60vw;
+      height: 60vw;
+      max-width: 900px;
+      max-height: 900px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 168, 76, 0.18) 0%, rgba(201, 168, 76, 0) 60%);
+      pointer-events: none;
+      z-index: 1;
+      filter: blur(40px);
+    }
+
+    /* ============================================
+       SLIDE 1 — HERO
+    ============================================ */
+    .slide--hero {
+      background:
+        linear-gradient(180deg, rgba(15, 41, 34, 0.85) 0%, rgba(15, 41, 34, 0.95) 100%),
+        radial-gradient(ellipse at 20% 30%, rgba(45, 90, 78, 0.6) 0%, transparent 50%),
+        var(--forest-deep);
+    }
+    .slide--hero .bg-glow { top: -10%; right: -10%; }
+    .slide--hero .slide-inner {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .slide--hero .display-xl { font-size: clamp(2.5rem, 5.4vw, 5.6rem); }
+    .hero-content { position: relative; }
+    .hero-content .eyebrow { margin-bottom: 1.6rem; }
+    .hero-headline {
+      margin-bottom: 1.8rem;
+    }
+    .hero-headline .display-xl {
+      display: block;
+    }
+    .hero-sub {
+      max-width: 30rem;
+      font-size: 0.98rem;
+      line-height: 1.75;
+      color: rgba(248, 244, 239, 0.65);
+      font-weight: 300;
+      margin-bottom: 2.2rem;
+    }
+    .hero-visual {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      max-height: 64vh;
+    }
+    .hero-visual__frame {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border: 1px solid rgba(201, 168, 76, 0.25);
+    }
+    .hero-visual__img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.7) saturate(0.85);
+    }
+    .hero-visual__frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 30%, rgba(15, 41, 34, 0.85) 100%);
+    }
+    .hero-visual__caption {
+      position: absolute;
+      bottom: 2rem;
+      left: 2rem;
+      right: 2rem;
+      z-index: 2;
+    }
+    .hero-visual__caption .label {
+      display: block;
+      margin-bottom: 0.7rem;
+    }
+    .hero-visual__caption-text {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.2rem;
+      line-height: 1.4;
+      color: var(--cream);
+    }
+    .hero-decor {
+      position: absolute;
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 14rem;
+      line-height: 0.7;
+      color: rgba(201, 168, 76, 0.06);
+      right: -2rem;
+      top: -4rem;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ============================================
+       SLIDE 2 — THE PROBLEM
+    ============================================ */
+    .slide--problem {
+      background:
+        linear-gradient(135deg, var(--forest-deep) 0%, var(--forest-primary) 100%);
+    }
+    .slide--problem .bg-glow { bottom: -20%; left: -10%; }
+    .slide--problem .slide-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 4rem;
+      align-items: center;
+    }
+    .problem-content { min-width: 0; }
+    .problem-content .eyebrow { margin-bottom: 2.5rem; }
+    .problem-content .display-lg { margin-bottom: 2.5rem; }
+    .problem-content .display-lg em { display: block; }
+    .stat-block {
+      position: relative;
+      padding: 3rem 0;
+      border-top: 1px solid rgba(201, 168, 76, 0.18);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.18);
+      min-width: 0;
+    }
+    .stat-block__num {
+      font-family: var(--font-display);
+      font-weight: 300;
+      /* Cap at narrower viewports so the 3-char number can never overflow
+         the right grid column and push the left column off-screen. */
+      font-size: clamp(5.5rem, 11vw, 13rem);
+      line-height: 0.85;
+      color: var(--gold-light);
+      letter-spacing: -0.04em;
+      display: block;
+    }
+    .stat-block__num sup {
+      font-size: 0.45em;
+      vertical-align: super;
+      color: var(--gold-rich);
+      font-weight: 400;
+    }
+    .stat-block__label {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.4rem;
+      line-height: 1.5;
+      color: rgba(248, 244, 239, 0.85);
+      margin-top: 3rem;
+      max-width: 26rem;
+    }
+    .stat-block__source {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(201, 168, 76, 0.6);
+      margin-top: 1.2rem;
+      font-weight: 500;
+    }
+
+    /* ============================================
+       SLIDE 3 — THE AUTHORITY GAP
+    ============================================ */
+    .slide--gap {
+      background:
+        linear-gradient(180deg, var(--forest-primary) 0%, var(--forest-deep) 100%);
+    }
+    .slide--gap .slide-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      max-width: 1100px;
+    }
+    .gap-header { margin-bottom: 2.5rem; }
+    .gap-header .eyebrow {
+      justify-content: center;
+      margin-bottom: 1.2rem;
+    }
+    .gap-header .display-lg em { font-style: italic; color: var(--gold-light); }
+
+    /* Sleek gap diagram — flexbox-based nodes for tight alignment.
+       Layout:
+                          the gap
+                  ┌──────────────────┐
+        YOUR EXPERTISE        MARKET PERCEPTION
+              ●  ──────────────  ●
+          exceptional           invisible
+
+       NOTE: caption uses normal-flow centering (align-items on parent),
+       NOT absolute + translateX(-50%) — because .fade-up applies a GSAP
+       transform that would clobber any CSS translate. */
+    .gap-diagram {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .gap-diagram__caption {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+      pointer-events: none;
+    }
+    .gap-diagram__caption-text {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.3rem;
+      letter-spacing: 0.01em;
+      color: var(--gold-light);
+    }
+    .gap-diagram__caption-bracket {
+      position: relative;
+      width: 320px;
+      height: 9px;
+      border-top: 1px solid rgba(201, 168, 76, 0.45);
+    }
+    .gap-diagram__caption-bracket::before,
+    .gap-diagram__caption-bracket::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 1px;
+      height: 9px;
+      background: rgba(201, 168, 76, 0.45);
+    }
+    .gap-diagram__caption-bracket::before { left: 0; }
+    .gap-diagram__caption-bracket::after { right: 0; }
+
+    .gap-diagram__rail {
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 12%;
+    }
+    .gap-diagram__rail::before {
+      content: "";
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      top: 50%;
+      height: 1px;
+      background: linear-gradient(90deg,
+        rgba(201, 168, 76, 0.55) 0%,
+        rgba(201, 168, 76, 0.18) 50%,
+        rgba(201, 168, 76, 0.55) 100%);
+    }
+    .gap-diagram__node {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .gap-diagram__node-label {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(248, 244, 239, 0.82);
+      margin-bottom: 1.15rem;
+      white-space: nowrap;
+      /* Fixed width centered on the dot — keeps both nodes the same
+         visual width so dots stay symmetric around the rail center
+         despite labels of differing length. */
+      width: 13rem;
+      text-align: center;
+    }
+    .gap-diagram__dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--gold-rich);
+      box-shadow:
+        0 0 0 5px rgba(201, 168, 76, 0.18),
+        0 0 24px rgba(201, 168, 76, 0.5);
+    }
+    .gap-diagram__node-value {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--gold-light);
+      margin-top: 1.15rem;
+      white-space: nowrap;
+    }
+    .gap-description {
+      max-width: 38rem;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    /* ============================================
+       SLIDE 4 — THREE PILLARS
+    ============================================ */
+    .slide--pillars {
+      background:
+        radial-gradient(circle at 70% 20%, rgba(45, 90, 78, 0.4) 0%, transparent 50%),
+        var(--forest-deep);
+    }
+    .slide--pillars .slide-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+    }
+    .pillars-header { text-align: center; max-width: 800px; margin: 0 auto; }
+    .pillars-header .eyebrow { margin: 0 auto 1rem; justify-content: center; }
+    .pillars-header .display-lg em { display: inline; }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .pillar-card {
+      position: relative;
+      padding: 1.8rem 1.8rem 2rem;
+      border: 1px solid rgba(201, 168, 76, 0.18);
+      background: linear-gradient(180deg, rgba(45, 90, 78, 0.15) 0%, rgba(15, 41, 34, 0.4) 100%);
+      transition: all 0.6s var(--ease-out-expo);
+      overflow: hidden;
+    }
+    .pillar-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-rich), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.7s var(--ease-out-expo);
+    }
+    .pillar-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(201, 168, 76, 0.4);
+      background: linear-gradient(180deg, rgba(45, 90, 78, 0.3) 0%, rgba(15, 41, 34, 0.5) 100%);
+    }
+    .pillar-card:hover::before { transform: scaleX(1); }
+    .pillar-card__num {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 3.2rem;
+      line-height: 0.8;
+      color: rgba(201, 168, 76, 0.25);
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .pillar-card__icon {
+      width: 32px;
+      height: 32px;
+      color: var(--gold-rich);
+      margin-bottom: 1rem;
+    }
+    .pillar-card__icon svg { width: 100%; height: 100%; }
+    .pillar-card__title {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 0.7rem;
+    }
+    .pillar-card__headline {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 1.45rem;
+      line-height: 1.15;
+      color: var(--cream);
+      margin-bottom: 0.9rem;
+    }
+    .pillar-card__headline em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+    .pillar-card__body {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      line-height: 1.65;
+      color: rgba(248, 244, 239, 0.6);
+      font-weight: 300;
+    }
+
+    /* ============================================
+       SLIDE 5 — THE AUTHORITY BOOSTER
+    ============================================ */
+    .slide--booster {
+      background:
+        radial-gradient(ellipse at 50% 50%, var(--forest-primary) 0%, var(--forest-deep) 70%);
+    }
+    .slide--booster .bg-glow {
+      width: 80vw;
+      height: 80vw;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.5;
+    }
+    .slide--booster .slide-inner {
+      text-align: center;
+    }
+    .booster-eyebrow {
+      margin: 0 auto 1.6rem;
+      justify-content: center;
+      display: inline-flex;
+    }
+    .booster-headline {
+      margin-bottom: 1.4rem;
+    }
+    .booster-headline .display-xl {
+      display: block;
+    }
+    .booster-sub {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(1.1rem, 1.7vw, 1.6rem);
+      color: rgba(248, 244, 239, 0.75);
+      max-width: 44rem;
+      margin: 0 auto 2.5rem;
+      line-height: 1.4;
+    }
+    .booster-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      max-width: 1100px;
+      margin: 0 auto;
+      background: rgba(201, 168, 76, 0.18);
+      border: 1px solid rgba(201, 168, 76, 0.18);
+    }
+    .booster-stat {
+      background: var(--forest-deep);
+      padding: 1.5rem 1rem;
+      text-align: center;
+    }
+    .booster-stat__num {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 2.4rem;
+      line-height: 1;
+      color: var(--gold-light);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+    .booster-stat__label {
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(248, 244, 239, 0.55);
+      line-height: 1.5;
+    }
+
+    /* ============================================
+       SLIDE 6 — WHAT'S INCLUDED
+    ============================================ */
+    .slide--included {
+      background:
+        linear-gradient(160deg, var(--forest-deep) 0%, var(--forest-primary) 60%, var(--forest-deep) 100%);
+    }
+    .slide--included .slide-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+    .included-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: end;
+    }
+    .included-header__left .eyebrow { margin-bottom: 0.6rem; }
+    .included-header__left .display-lg {
+      white-space: nowrap;
+    }
+    .included-header__left .display-lg em { font-style: italic; color: var(--gold-light); }
+    .included-header__right { text-align: right; }
+    .included-header__count {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: rgba(248, 244, 239, 0.5);
+    }
+    .included-header__count strong {
+      font-weight: 400;
+      color: var(--gold-light);
+      font-size: 1.6rem;
+      margin-right: 0.4rem;
+    }
+    .included-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 1px;
+      background: rgba(201, 168, 76, 0.18);
+      border: 1px solid rgba(201, 168, 76, 0.18);
+    }
+    .included-card {
+      position: relative;
+      padding: 1.2rem 1.3rem 1.1rem;
+      background: var(--forest-deep);
+      transition: background 0.5s var(--ease-out-expo);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      min-height: 9rem;
+      overflow: hidden;
+    }
+    .included-card::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold-rich);
+      transition: width 0.6s var(--ease-out-expo);
+    }
+    .included-card:hover {
+      background: linear-gradient(180deg, var(--forest-primary) 0%, var(--forest-deep) 100%);
+    }
+    .included-card:hover::after { width: 100%; }
+    .included-card__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 0.2rem;
+    }
+    .included-card__icon {
+      width: 26px;
+      height: 26px;
+      color: var(--gold-rich);
+    }
+    .included-card__icon svg { width: 100%; height: 100%; }
+    .included-card__num {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.85rem;
+      color: rgba(201, 168, 76, 0.5);
+    }
+    .included-card__title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.35rem;
+      line-height: 1.15;
+      color: var(--cream);
+    }
+    .included-card__title em { font-style: italic; color: var(--gold-light); }
+    .included-card__desc {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      line-height: 1.6;
+      color: rgba(248, 244, 239, 0.55);
+      font-weight: 300;
+      margin-top: auto;
+    }
+
+    /* ============================================
+       SLIDE 7 — 90-DAY TIMELINE
+    ============================================ */
+    .slide--timeline {
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(45, 90, 78, 0.4) 0%, transparent 60%),
+        var(--forest-deep);
+    }
+    .slide--timeline .slide-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+    .timeline-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .timeline-header .eyebrow { margin: 0 auto 1rem; justify-content: center; }
+    .timeline-header .display-lg em { font-style: italic; color: var(--gold-light); }
+
+    .timeline-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .timeline-track::before {
+      content: "";
+      position: absolute;
+      top: 5rem;
+      left: 8%;
+      right: 8%;
+      height: 1px;
+      background: rgba(201, 168, 76, 0.25);
+      z-index: 0;
+    }
+    .timeline-track::after {
+      content: "";
+      position: absolute;
+      top: 5rem;
+      left: 8%;
+      width: 0%;
+      height: 1px;
+      background: var(--gold-rich);
+      z-index: 1;
+      box-shadow: 0 0 10px rgba(201, 168, 76, 0.5);
+      transition: width 1.6s var(--ease-out-expo);
+    }
+    .timeline-track.is-drawn::after { width: 84%; }
+
+    .timeline-step {
+      position: relative;
+      padding: 0 1.5rem;
+      text-align: center;
+      z-index: 2;
+    }
+    .timeline-step__month {
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(248, 244, 239, 0.5);
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .timeline-step__dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--forest-deep);
+      border: 1px solid var(--gold-rich);
+      margin: 0 auto 3.5rem;
+      position: relative;
+    }
+    .timeline-step__dot::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: var(--gold-rich);
+      transform: scale(0);
+      transition: transform 0.5s var(--ease-out-expo) 0.4s;
+    }
+    .timeline-step.is-active .timeline-step__dot::after { transform: scale(1); }
+
+    .timeline-step__keyword {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(2rem, 3.2vw, 3.2rem);
+      line-height: 1;
+      color: var(--cream);
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+    .timeline-step:nth-child(2) .timeline-step__keyword { font-style: italic; color: var(--gold-light); }
+    .timeline-step:nth-child(3) .timeline-step__keyword { font-style: italic; color: var(--gold-light); }
+    .timeline-step__desc {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: rgba(248, 244, 239, 0.6);
+      max-width: 18rem;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    /* ============================================
+       SLIDE 8 — BEFORE / AFTER
+    ============================================ */
+    .slide--transformation {
+      background:
+        linear-gradient(90deg, var(--forest-deep) 0%, var(--forest-primary) 50%, var(--forest-deep) 100%);
+    }
+    .slide--transformation .slide-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+    .transformation-header {
+      text-align: center;
+    }
+    .transformation-header .eyebrow { margin: 0 auto 0.8rem; justify-content: center; }
+    .transformation-header .display-lg em { font-style: italic; color: var(--gold-light); }
+
+    .transformation-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 2rem;
+      align-items: stretch;
+    }
+    .transformation-col {
+      position: relative;
+      padding: 1.6rem 1.8rem 1.8rem;
+      border: 1px solid rgba(201, 168, 76, 0.15);
+      background: rgba(15, 41, 34, 0.4);
+    }
+    .transformation-col--after {
+      background: linear-gradient(180deg, rgba(201, 168, 76, 0.06) 0%, rgba(15, 41, 34, 0.4) 100%);
+      border-color: rgba(201, 168, 76, 0.35);
+    }
+    .transformation-col__label {
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(248, 244, 239, 0.4);
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+    .transformation-col--after .transformation-col__label { color: var(--gold-rich); }
+    .transformation-col__title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.6rem;
+      line-height: 1;
+      color: var(--cream);
+      margin-bottom: 1.2rem;
+    }
+    .transformation-col--after .transformation-col__title {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+    .transformation-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .transformation-list li {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: rgba(248, 244, 239, 0.55);
+      padding-left: 1.5rem;
+      position: relative;
+      font-weight: 300;
+    }
+    .transformation-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55rem;
+      width: 1rem;
+      height: 1px;
+      background: rgba(201, 168, 76, 0.4);
+    }
+    .transformation-col--after .transformation-list li {
+      color: rgba(248, 244, 239, 0.85);
+    }
+    .transformation-col--after .transformation-list li::before {
+      background: var(--gold-rich);
+      width: 1.2rem;
+      box-shadow: 0 0 8px rgba(201, 168, 76, 0.5);
+    }
+
+    .transformation-arrow {
+      align-self: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 168, 76, 0.35);
+      color: var(--gold-light);
+      flex-shrink: 0;
+      background: var(--forest-deep);
+    }
+    .transformation-arrow svg { width: 20px; height: 20px; }
+
+    /* ============================================
+       SLIDE 9 — STATS + AS FEATURED IN
+    ============================================ */
+    .slide--proof {
+      background:
+        radial-gradient(ellipse at 50% 30%, var(--forest-primary) 0%, var(--forest-deep) 70%);
+    }
+    .slide--proof .slide-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+    }
+    .proof-header { text-align: center; max-width: 720px; margin: 0 auto; }
+    .proof-header .eyebrow { margin: 0 auto 0.9rem; justify-content: center; }
+    .proof-header .display-lg em { font-style: italic; color: var(--gold-light); }
+
+    .proof-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(201, 168, 76, 0.18);
+      border-top: 1px solid rgba(201, 168, 76, 0.18);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.18);
+    }
+    .proof-stat {
+      background: var(--forest-deep);
+      padding: 1.8rem 1rem;
+      text-align: center;
+    }
+    .proof-stat__num {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(1.8rem, 3vw, 3.2rem);
+      line-height: 1;
+      color: var(--gold-light);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.7rem;
+      display: block;
+    }
+    .proof-stat__num sup {
+      font-size: 0.4em;
+      color: var(--gold-rich);
+      vertical-align: super;
+      font-weight: 400;
+    }
+    .proof-stat__label {
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(248, 244, 239, 0.55);
+      line-height: 1.6;
+    }
+
+    .featured-in {
+      text-align: center;
+    }
+    .featured-in__label {
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(248, 244, 239, 0.4);
+      margin-bottom: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .featured-in__label::before,
+    .featured-in__label::after {
+      content: "";
+      width: 2rem;
+      height: 1px;
+      background: rgba(201, 168, 76, 0.3);
+    }
+    .featured-in__logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(1.5rem, 4vw, 4rem);
+      flex-wrap: wrap;
+    }
+    .featured-in__logo {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1.1rem, 1.6vw, 1.6rem);
+      color: rgba(248, 244, 239, 0.4);
+      letter-spacing: 0.02em;
+      transition: color 0.4s var(--ease-out-expo);
+      white-space: nowrap;
+    }
+    .featured-in__logo:nth-child(2) { font-style: italic; }
+    .featured-in__logo:nth-child(4) { font-style: italic; }
+    .featured-in__logo:hover { color: var(--gold-light); }
+
+    /* ============================================
+       SLIDE 10 — PRICING
+    ============================================ */
+    .slide--pricing {
+      background:
+        radial-gradient(ellipse at 40% 30%, rgba(45, 90, 78, 0.45) 0%, transparent 55%),
+        radial-gradient(ellipse at 70% 80%, rgba(201, 168, 76, 0.08) 0%, transparent 50%),
+        var(--forest-deep);
+    }
+    .slide--pricing .slide-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.6rem;
+    }
+    .pricing-header {
+      text-align: center;
+      max-width: 720px;
+    }
+    .pricing-header .eyebrow { margin: 0 auto 0.6rem; justify-content: center; }
+    .pricing-header .display-lg em { font-style: italic; color: var(--gold-light); }
+
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      width: 100%;
+      max-width: 680px;
+    }
+    .pricing-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 2rem 1.8rem 1.6rem;
+      border: 1px solid rgba(201, 168, 76, 0.15);
+      background: rgba(15, 41, 34, 0.55);
+      transition: transform 0.5s var(--ease-out-expo),
+                  box-shadow 0.5s var(--ease-out-expo);
+    }
+    .pricing-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* ── Popular card glow ── */
+    .pricing-card--popular {
+      border-color: rgba(201, 168, 76, 0.5);
+      background:
+        linear-gradient(180deg, rgba(201, 168, 76, 0.07) 0%, rgba(15, 41, 34, 0.55) 100%);
+      box-shadow:
+        0 0 40px rgba(201, 168, 76, 0.12),
+        0 0 80px rgba(201, 168, 76, 0.06);
+    }
+    .pricing-card--popular:hover {
+      box-shadow:
+        0 0 50px rgba(201, 168, 76, 0.18),
+        0 0 100px rgba(201, 168, 76, 0.09);
+    }
+
+    /* ── "Most Popular" ribbon ── */
+    .pricing-ribbon {
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-body);
+      font-size: 0.55rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--forest-deep);
+      background: var(--gold-rich);
+      padding: 0.4rem 1.4rem;
+      white-space: nowrap;
+    }
+
+    .pricing-card__name {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.6rem;
+      line-height: 1.2;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+    }
+    .pricing-card--popular .pricing-card__name {
+      color: var(--gold-light);
+      font-style: italic;
+    }
+    .pricing-card__price {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(2.8rem, 4.5vw, 3.8rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--gold-light);
+      margin-bottom: 0.8rem;
+    }
+    .pricing-card__period {
+      font-size: 0.4em;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: rgba(232, 201, 122, 0.7);
+    }
+    .pricing-card__divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(201, 168, 76, 0.2);
+      margin-bottom: 0.9rem;
+    }
+    .pricing-card--popular .pricing-card__divider {
+      background: rgba(201, 168, 76, 0.4);
+    }
+    .pricing-card__features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    .pricing-card__features li {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 400;
+      line-height: 1.4;
+      color: rgba(248, 244, 239, 0.55);
+      padding-left: 1.3rem;
+      position: relative;
+    }
+    .pricing-card--popular .pricing-card__features li {
+      color: rgba(248, 244, 239, 0.75);
+    }
+    .pricing-card__features li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--gold-rich);
+      font-size: 0.65rem;
+      font-weight: 600;
+    }
+    .pricing-card__tagline {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: rgba(248, 244, 239, 0.65);
+      line-height: 1.4;
+      margin-top: auto;
+    }
+    .pricing-card--popular .pricing-card__tagline {
+      color: rgba(248, 244, 239, 0.85);
+    }
+
+    .pricing-footer {
+      text-align: center;
+      max-width: 480px;
+    }
+    .pricing-footer p {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.3rem;
+      line-height: 1.5;
+      color: rgba(248, 244, 239, 0.7);
+    }
+    .pricing-footer p em {
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    /* Gentle pulse on the popular card border */
+    @keyframes borderPulse {
+      0%, 100% { border-color: rgba(201, 168, 76, 0.5); }
+      50%      { border-color: rgba(201, 168, 76, 0.8); }
+    }
+    .pricing-card--popular {
+      animation: borderPulse 3s ease-in-out infinite;
+    }
+
+    /* ============================================
+       SLIDE 11 — THANK YOU
+    ============================================ */
+    .slide--thanks {
+      background:
+        radial-gradient(circle at 50% 50%, var(--forest-primary) 0%, var(--forest-deep) 60%);
+    }
+    .slide--thanks::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 60%, rgba(201, 168, 76, 0.15) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .slide--thanks .slide-inner {
+      text-align: center;
+      max-width: 1100px;
+    }
+    .thanks-eyebrow {
+      margin: 0 auto 3rem;
+      justify-content: center;
+      display: inline-flex;
+    }
+    .thanks-headline {
+      margin-bottom: 3rem;
+    }
+    .thanks-headline .display-xl {
+      display: block;
+      font-size: clamp(4rem, 11vw, 11rem);
+    }
+    .thanks-headline .display-xl em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+    .thanks-sub {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(1.4rem, 2.4vw, 2.4rem);
+      color: rgba(248, 244, 239, 0.75);
+      max-width: 40rem;
+      margin: 0 auto 5rem;
+      line-height: 1.4;
+    }
+    .thanks-divider {
+      width: 6rem;
+      height: 1px;
+      background: var(--gold-rich);
+      margin: 0 auto 3rem;
+    }
+    .thanks-mark {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .thanks-mark__name {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.8rem;
+      color: var(--cream);
+      letter-spacing: 0.02em;
+    }
+    .thanks-mark__sub {
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold-rich);
+    }
+    .thanks-corners {
+      position: absolute;
+      inset: 4rem;
+      pointer-events: none;
+    }
+    .thanks-corners::before,
+    .thanks-corners::after {
+      content: "";
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border: 1px solid rgba(201, 168, 76, 0.25);
+    }
+    .thanks-corners::before {
+      top: 0;
+      left: 0;
+      border-right: none;
+      border-bottom: none;
+    }
+    .thanks-corners::after {
+      bottom: 0;
+      right: 0;
+      border-left: none;
+      border-top: none;
+    }
+    .thanks-corners-2 {
+      position: absolute;
+      inset: 4rem;
+      pointer-events: none;
+    }
+    .thanks-corners-2::before,
+    .thanks-corners-2::after {
+      content: "";
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border: 1px solid rgba(201, 168, 76, 0.25);
+    }
+    .thanks-corners-2::before {
+      top: 0;
+      right: 0;
+      border-left: none;
+      border-bottom: none;
+    }
+    .thanks-corners-2::after {
+      bottom: 0;
+      left: 0;
+      border-right: none;
+      border-top: none;
+    }
+
+    /* ============================================
+       FLOATING PARTICLES (Hero, Thanks)
+    ============================================ */
+    .particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      opacity: 0;
+      box-shadow: 0 0 10px var(--gold-rich), 0 0 20px var(--gold-rich);
+    }
+
+    /* ============================================
+       RESPONSIVE
+    ============================================ */
+    @media (max-width: 900px) {
+      .slide { padding: 8rem 1.5rem 6rem; height: auto; min-height: 100vh; }
+      .slide--hero .slide-inner,
+      .slide--problem .slide-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .pillars-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .booster-stats { grid-template-columns: 1fr 1fr; }
+      .included-header { grid-template-columns: 1fr; gap: 1rem; }
+      .included-header__right { text-align: left; }
+      .included-grid { grid-template-columns: 1fr; }
+      .timeline-track { grid-template-columns: 1fr; gap: 3rem; }
+      .timeline-track::before, .timeline-track::after { display: none; }
+      .transformation-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .transformation-arrow { transform: rotate(90deg); margin: 0 auto; }
+      .proof-stats { grid-template-columns: 1fr 1fr; }
+      .featured-in__logos { gap: 1.5rem; }
+      .dot-nav { display: none; }
+      .top-cta__label { display: none; }
+      .scroll-cue { display: none; }
+      .hero-decor { display: none; }
+      .display-xl { font-size: 3rem; }
+      .display-lg { font-size: 2.4rem; }
+      .thanks-corners, .thanks-corners-2 { inset: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================
+       FIXED NAVIGATION
+  ============================================ -->
+  <div class="progress-bar"><div class="progress-bar__fill" id="progressFill"></div></div>
+
+  <a href="#slide-1" class="brand-mark">
+    <span class="brand-mark__name">Real Achievers</span>
+    <span class="brand-mark__sub">by Brand Bonjour</span>
+  </a>
+
+  <div class="top-cta">
+    <span class="top-cta__label">Authority Booster Program</span>
+  </div>
+
+  <nav class="dot-nav" aria-label="Slide navigation">
+    <button class="dot-nav__dot is-active" data-slide="1" aria-label="Slide 1"></button>
+    <button class="dot-nav__dot" data-slide="2" aria-label="Slide 2"></button>
+    <button class="dot-nav__dot" data-slide="3" aria-label="Slide 3"></button>
+    <button class="dot-nav__dot" data-slide="4" aria-label="Slide 4"></button>
+    <button class="dot-nav__dot" data-slide="5" aria-label="Slide 5"></button>
+    <button class="dot-nav__dot" data-slide="6" aria-label="Slide 6"></button>
+    <button class="dot-nav__dot" data-slide="7" aria-label="Slide 7"></button>
+    <button class="dot-nav__dot" data-slide="8" aria-label="Slide 8"></button>
+    <button class="dot-nav__dot" data-slide="9" aria-label="Slide 9"></button>
+    <button class="dot-nav__dot" data-slide="10" aria-label="Slide 10"></button>
+  </nav>
+
+  <div class="slide-counter">
+    <span class="slide-counter__current" id="counterCurrent">01</span>
+    <span class="slide-counter__divider"></span>
+    <span class="slide-counter__total">10</span>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <span class="scroll-cue__line"></span>
+  </div>
+
+  <!-- ============================================
+       PRESENTATION
+  ============================================ -->
+  <main class="presentation">
+   <div class="deck">
+
+    <!-- ========== SLIDE 1 — HERO ========== -->
+    <section class="slide slide--hero" id="slide-1" data-slide-index="1">
+      <div class="bg-grain"></div>
+      <div class="bg-glow"></div>
+      <div class="hero-decor">01</div>
+      <div class="slide-inner">
+        <div class="hero-content">
+          <span class="eyebrow fade-up">The Authority Booster Program</span>
+          <h1 class="hero-headline display-xl">
+            <span class="reveal"><span>You Built</span></span><br/>
+            <span class="reveal"><span>The <em>Career.</em></span></span><br/>
+            <span class="reveal"><span>Now Build</span></span><br/>
+            <span class="reveal"><span>The <em>Name.</em></span></span>
+          </h1>
+          <p class="hero-sub fade-up">
+            Real Achievers transforms top-producing real estate professionals into the recognized
+            market leaders their expertise has always deserved &mdash; in 90 days, done for you.
+          </p>
+        </div>
+
+        <div class="hero-visual fade-up">
+          <div class="hero-visual__frame">
+            <img class="hero-visual__img"
+                 src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80&auto=format&fit=crop"
+                 alt="Luxury real estate"
+                 onerror="this.style.display='none'" />
+          </div>
+          <div class="hero-visual__caption">
+            <span class="label">Where Top Producers</span>
+            <p class="hero-visual__caption-text">become market leaders.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SLIDE 2 — THE PROBLEM ========== -->
+    <section class="slide slide--problem" id="slide-2" data-slide-index="2">
+      <div class="bg-grain"></div>
+      <div class="bg-glow"></div>
+      <div class="slide-inner">
+        <div class="problem-content">
+          <span class="eyebrow fade-up">01 &mdash; The Problem</span>
+          <h2 class="display-lg fade-up">
+            You're Successful.<br/>
+            <em>You're Invisible.</em>
+          </h2>
+          <p class="body-text fade-up">
+            You've spent years mastering your craft. You know this market better than anyone.
+            You close deals, you deliver results &mdash; and then you watch someone with half
+            your skill get the speaking invitation, the press feature, the luxury listing.
+            It's never been about talent. It's about visibility, perception, and authority.
+          </p>
+        </div>
+
+        <div class="stat-block fade-up">
+          <span class="stat-block__num" data-counter="97">0<sup>%</sup></span>
+          <p class="stat-block__label">
+            of home buyers start their search online before contacting an agent.
+          </p>
+          <span class="stat-block__source">NAR 2025 Home Buyers Report</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SLIDE 3 — THE AUTHORITY GAP ========== -->
+    <section class="slide slide--gap" id="slide-3" data-slide-index="3">
+      <div class="bg-grain"></div>
+      <div class="bg-vignette"></div>
+      <div class="slide-inner">
+        <div class="gap-header">
+          <span class="eyebrow fade-up">02 &mdash; The Branded Concept</span>
+          <h2 class="display-lg fade-up">The <em>Authority Gap.</em></h2>
+        </div>
+
+        <div class="gap-diagram">
+          <div class="gap-diagram__caption fade-up">
+            <span class="gap-diagram__caption-text">the gap</span>
+            <div class="gap-diagram__caption-bracket"></div>
+          </div>
+          <div class="gap-diagram__rail">
+            <div class="gap-diagram__node fade-up">
+              <span class="gap-diagram__node-label">Your Expertise</span>
+              <span class="gap-diagram__dot"></span>
+              <span class="gap-diagram__node-value">exceptional</span>
+            </div>
+            <div class="gap-diagram__node fade-up">
+              <span class="gap-diagram__node-label">Market Perception</span>
+              <span class="gap-diagram__dot"></span>
+              <span class="gap-diagram__node-value">invisible</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="body-text gap-description fade-up">
+          The Authority Gap is the distance between how good you actually are
+          and how good the market thinks you are. Most top producers have a massive gap.
+          They are exceptional at their craft but invisible in their market.
+          <em style="color: var(--gold-light); font-style: italic;">Real Achievers closes that gap.</em>
+        </p>
+      </div>
+    </section>
+
+    <!-- ========== SLIDE 4 — THREE PILLARS ========== -->
+    <section class="slide slide--pillars" id="slide-4" data-slide-index="4">
+      <div class="bg-grain"></div>
+      <div class="slide-inner">
+        <div class="pillars-header">
+          <span class="eyebrow fade-up">03 &mdash; The Solution</span>
+          <h2 class="display-lg fade-up">From Agent to <em>Authority.</em></h2>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card fade-up">
+            <span class="pillar-card__num">01</span>
+            <div class="pillar-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <span class="pillar-card__title">Pillar One</span>
+            <h3 class="pillar-card__headline">Be <em>Seen.</em></h3>
+            <p class="pillar-card__body">
+              Press features, video content, and a social presence that put
+              you in front of your market every single week.
+            </p>
+          </article>
+
+          <article class="pillar-card fade-up">
+            <span class="pillar-card__num">02</span>
+            <div class="pillar-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7Z"/><path d="M2 20h20"/></svg>
+            </div>
+            <span class="pillar-card__title">Pillar Two</span>
+            <h3 class="pillar-card__headline">Look Like <em>Authority.</em></h3>
+            <p class="pillar-card__body">
+              A brand kit, hero video, and professional assets that match
+              your expertise. First impressions close deals.
+            </p>
+          </article>
+
+          <article class="pillar-card fade-up">
+            <span class="pillar-card__num">03</span>
+            <div class="pillar-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            </div>
+            <span class="pillar-card__title">Pillar Three</span>
+            <h3 class="pillar-card__headline">Win More <em>Listings.</em></h3>
+            <p class="pillar-card__body">
+              When sellers compare you to another agent, there is no competition.
+              You win before you walk in the door.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SLIDE 5 — THE AUTHORITY BOOSTER ========== -->
+    <section class="slide slide--booster" id="slide-5" data-slide-index="5">
+      <div class="bg-grain"></div>
+      <div class="bg-glow"></div>
+      <div class="particles" id="boosterParticles"></div>
+      <div class="slide-inner">
+        <span class="eyebrow booster-eyebrow fade-up">04 &mdash; Introducing</span>
+        <h2 class="booster-headline display-xl">
+          <span class="reveal"><span>The Authority</span></span><br/>
+          <span class="reveal"><span><em>Booster.</em></span></span>
+        </h2>
+        <p class="booster-sub fade-up">
+          A 90-day, done-for-you authority engine. Brand. Video. Press. Social.
+          All custom-built. All handled by a dedicated team.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- ========== SLIDE 6 — WHAT'S INCLUDED ========== -->
+    <section class="slide slide--included" id="slide-6" data-slide-index="6">
+      <div class="bg-grain"></div>
+      <div class="slide-inner">
+        <div class="included-header">
+          <div class="included-header__left">
+            <span class="eyebrow fade-up">05 &mdash; Deliverables</span>
+            <h2 class="display-lg fade-up">Everything. <em>Done for You.</em></h2>
+          </div>
+        </div>
+
+        <div class="included-grid">
+          <article class="included-card fade-up">
+            <div class="included-card__head">
+              <div class="included-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+              </div>
+              <span class="included-card__num">i.</span>
+            </div>
+            <h3 class="included-card__title">Press <em>Releases</em></h3>
+            <p class="included-card__desc">3&ndash;5 features across top outlets. "As Seen In" credibility no competitor can match.</p>
+          </article>
+
+          <article class="included-card fade-up">
+            <div class="included-card__head">
+              <div class="included-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg>
+              </div>
+              <span class="included-card__num">ii.</span>
+            </div>
+            <h3 class="included-card__title">Hero Brand <em>Video</em></h3>
+            <p class="included-card__desc">Cinematic, professionally shot and edited. Your story, your market, on camera.</p>
+          </article>
+
+          <article class="included-card fade-up">
+            <div class="included-card__head">
+              <div class="included-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+              </div>
+              <span class="included-card__num">iii.</span>
+            </div>
+            <h3 class="included-card__title">Brand <em>Kit</em></h3>
+            <p class="included-card__desc">Logo, colors, fonts, full brand guidelines. Delivered within 24 hours of kickoff.</p>
+          </article>
+
+          <article class="included-card fade-up">
+            <div class="included-card__head">
+              <div class="included-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+              </div>
+              <span class="included-card__num">iv.</span>
+            </div>
+            <h3 class="included-card__title">Brand <em>Assets</em></h3>
+            <p class="included-card__desc">Flyers, yard signs, consultation guides &mdash; designed and ready from day one.</p>
+          </article>
+
+          <article class="included-card fade-up">
+            <div class="included-card__head">
+              <div class="included-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg>
+              </div>
+              <span class="included-card__num">v.</span>
+            </div>
+            <h3 class="included-card__title">Monthly <em>Video Content</em></h3>
+            <p class="included-card__desc">4&ndash;5 short-form videos per month. Filmed, edited, captioned, posted.</p>
+          </article>
+
+          <article class="included-card fade-up">
+            <div class="included-card__head">
+              <div class="included-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              </div>
+              <span class="included-card__num">vi.</span>
+            </div>
+            <h3 class="included-card__title">Social <em>Boosting</em></h3>
+            <p class="included-card__desc">Targeted paid promotion to local homeowners and buyers in your specific market.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SLIDE 7 — 90-DAY TIMELINE ========== -->
+    <section class="slide slide--timeline" id="slide-7" data-slide-index="7">
+      <div class="bg-grain"></div>
+      <div class="slide-inner">
+        <div class="timeline-header">
+          <span class="eyebrow fade-up">06 &mdash; Your Journey</span>
+          <h2 class="display-lg fade-up">Your 90-Day <em>Transformation.</em></h2>
+        </div>
+
+        <div class="timeline-track" id="timelineTrack">
+          <div class="timeline-step fade-up">
+            <span class="timeline-step__month">Month 01</span>
+            <div class="timeline-step__dot"></div>
+            <span class="timeline-step__keyword">Build</span>
+            <p class="timeline-step__desc">
+              Brand strategy &amp; kit, hero video production, press release launch,
+              brand assets created.
+            </p>
+          </div>
+
+          <div class="timeline-step fade-up">
+            <span class="timeline-step__month">Month 02</span>
+            <div class="timeline-step__dot"></div>
+            <span class="timeline-step__keyword">Amplify</span>
+            <p class="timeline-step__desc">
+              Video content publishing, social media boosting, mid-press feature drop,
+              assets deployed.
+            </p>
+          </div>
+
+          <div class="timeline-step fade-up">
+            <span class="timeline-step__month">Month 03</span>
+            <div class="timeline-step__dot"></div>
+            <span class="timeline-step__keyword">Dominate</span>
+            <p class="timeline-step__desc">
+              Continued video &amp; social, final press features, full authority presence
+              live in your market.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SLIDE 8 — STATS + AS FEATURED IN ========== -->
+    <section class="slide slide--proof" id="slide-8" data-slide-index="8">
+      <div class="bg-grain"></div>
+      <div class="bg-glow"></div>
+      <div class="slide-inner">
+        <div class="proof-header">
+          <span class="eyebrow fade-up">07 &mdash; The Standards</span>
+          <h2 class="display-lg fade-up">Numbers That <em>Set the Standard.</em></h2>
+        </div>
+
+        <div class="proof-stats">
+          <div class="proof-stat fade-up">
+            <span class="proof-stat__num" data-counter="100000">0</span>
+            <span class="proof-stat__label">Social Media<br/>Reach</span>
+          </div>
+          <div class="proof-stat fade-up">
+            <span class="proof-stat__num">3&ndash;5</span>
+            <span class="proof-stat__label">Press<br/>Releases</span>
+          </div>
+          <div class="proof-stat fade-up">
+            <span class="proof-stat__num" data-counter="30">0</span>
+            <span class="proof-stat__label">HD Video<br/>Content</span>
+          </div>
+          <div class="proof-stat fade-up">
+            <span class="proof-stat__num" data-counter="12">0</span>
+            <span class="proof-stat__label">Marketing<br/>Collaterals</span>
+          </div>
+        </div>
+
+        <div class="featured-in fade-up">
+          <span class="featured-in__label">As Featured In</span>
+          <div class="featured-in__logos">
+            <span class="featured-in__logo">Forbes</span>
+            <span class="featured-in__logo">Inman</span>
+            <span class="featured-in__logo">RealTrends</span>
+            <span class="featured-in__logo">Mansion Global</span>
+            <span class="featured-in__logo">The Real Deal</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SLIDE 9 — PRICING ========== -->
+    <section class="slide slide--pricing" id="slide-9" data-slide-index="9">
+      <div class="bg-grain"></div>
+      <div class="bg-vignette"></div>
+      <div class="slide-inner">
+        <div class="pricing-header">
+          <span class="eyebrow fade-up">08 &mdash; Investment</span>
+          <h2 class="display-lg fade-up">Choose Your <em>Pace.</em></h2>
+        </div>
+
+        <div class="pricing-cards">
+          <!-- 90-Day Card (Popular) -->
+          <div class="pricing-card pricing-card--popular fade-up">
+            <span class="pricing-ribbon">Most Popular</span>
+            <span class="pricing-card__name">90-Day Authority</span>
+            <span class="pricing-card__price">$4,500</span>
+            <div class="pricing-card__divider"></div>
+            <ul class="pricing-card__features">
+              <li>3–5 Press Releases</li>
+              <li>Hero Brand Video</li>
+              <li>Full Brand Kit</li>
+              <li>Brand Assets &amp; Collateral</li>
+              <li>Monthly Video Content</li>
+              <li>Social Boosting</li>
+            </ul>
+            <span class="pricing-card__tagline">Fast. Flagship.</span>
+          </div>
+
+          <!-- 6-Month Card -->
+          <div class="pricing-card fade-up">
+            <span class="pricing-card__name">6-Month Booster</span>
+            <span class="pricing-card__price">$850<span class="pricing-card__period">/mo</span></span>
+            <div class="pricing-card__divider"></div>
+            <ul class="pricing-card__features">
+              <li>3–5 Press Releases</li>
+              <li>Hero Brand Video</li>
+              <li>Full Brand Kit</li>
+              <li>Brand Assets &amp; Collateral</li>
+              <li>Monthly Video Content</li>
+              <li>Social Boosting</li>
+            </ul>
+            <span class="pricing-card__tagline">Steady. Extended.</span>
+          </div>
+        </div>
+
+        <div class="pricing-footer fade-up">
+          <p>Same outcome. <em>You pick the pace.</em></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SLIDE 10 — THANK YOU ========== -->
+    <section class="slide slide--thanks" id="slide-10" data-slide-index="10">
+      <div class="bg-grain"></div>
+      <div class="bg-glow" style="top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+      <div class="particles" id="thanksParticles"></div>
+      <div class="thanks-corners"></div>
+      <div class="thanks-corners-2"></div>
+      <div class="slide-inner">
+        <span class="eyebrow thanks-eyebrow fade-up">From Real Achievers</span>
+        <h2 class="thanks-headline display-xl">
+          <span class="reveal"><span>Thank <em>You.</em></span></span>
+        </h2>
+        <p class="thanks-sub fade-up">
+          Your market is waiting<br/>
+          <em style="font-style:italic;color:var(--gold-light);">to meet the real you.</em>
+        </p>
+        <div class="thanks-divider fade-up"></div>
+        <div class="thanks-mark fade-up">
+          <span class="thanks-mark__name">Real Achievers</span>
+          <span class="thanks-mark__sub">by Brand Bonjour</span>
+        </div>
+      </div>
+    </section>
+
+   </div>
+  </main>
+
+  <!-- ============================================
+       LIBRARIES (CDN)
+  ============================================ -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <script>
+    /* ============================================
+       INIT
+    ============================================ */
+    gsap.registerPlugin(ScrollTrigger);
+
+    // ?reveal=1 — force all content visible (skip entrance animations).
+    // Useful for previewing static layouts or screenshot tools.
+    const STATIC_MODE = new URLSearchParams(location.search).has('reveal');
+
+    // ?slide=N — auto-scroll to slide N on load (1..10). Useful for sharing direct links.
+    const TARGET_SLIDE = parseInt(new URLSearchParams(location.search).get('slide') || '0', 10);
+
+    // Mark page as JS-ready so .fade-up + .reveal hide their initial state.
+    // (Without JS, content stays visible — graceful degradation.)
+    if (!STATIC_MODE) document.documentElement.classList.add('js-ready');
+
+    // Honor ?slide=N immediately so screenshot tools land on the right slide
+    if (STATIC_MODE && TARGET_SLIDE >= 1 && TARGET_SLIDE <= 10) {
+      const tryScroll = () => {
+        const target = document.getElementById(`slide-${TARGET_SLIDE}`);
+        if (target) window.scrollTo({ top: target.offsetTop, behavior: 'instant' });
+      };
+      // Try immediately, then on DOMContentLoaded, then on load — whichever fires first works.
+      if (document.readyState !== 'loading') tryScroll();
+      document.addEventListener('DOMContentLoaded', tryScroll);
+      window.addEventListener('load', tryScroll);
+    }
+
+    /* ----- Lenis smooth scroll ----- */
+    const lenis = new Lenis({
+      duration: 1.6,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 0.7,
+      touchMultiplier: 1.2,
+    });
+
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+
+    /* ----- Snap-to-slide: once scrolling settles, snap to nearest slide ----- */
+    let snapTimeout = null;
+    let isSnapping = false;
+    lenis.on('scroll', () => {
+      if (isSnapping) return;
+      clearTimeout(snapTimeout);
+      snapTimeout = setTimeout(() => {
+        const vh = window.innerHeight;
+        const scrollY = lenis.scroll;
+        const nearest = Math.round(scrollY / vh) * vh;
+        // Only snap if we're within half a viewport of a boundary
+        if (Math.abs(scrollY - nearest) > 8 && Math.abs(scrollY - nearest) < vh * 0.45) {
+          isSnapping = true;
+          lenis.scrollTo(nearest, {
+            duration: 0.8,
+            onComplete: () => { isSnapping = false; },
+          });
+        }
+      }, 120);
+    });
+
+    /* ============================================
+       NAVIGATION HANDLERS
+    ============================================ */
+    const slides       = document.querySelectorAll('.slide');
+    const dots         = document.querySelectorAll('.dot-nav__dot');
+    const counterEl    = document.getElementById('counterCurrent');
+    const progressFill = document.getElementById('progressFill');
+
+    /* Dot click → scroll to slide */
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const slideIdx = parseInt(dot.dataset.slide, 10);
+        // With sticky-stacked slides, each slide occupies exactly 1vh of
+        // scroll distance. Scroll to (slideIdx - 1) * vh for reliable
+        // forward AND backward navigation.
+        const vh = window.innerHeight;
+        lenis.scrollTo((slideIdx - 1) * vh, { duration: 1.4 });
+      });
+    });
+
+    /* Brand mark click → top */
+    document.querySelector('.brand-mark').addEventListener('click', (e) => {
+      e.preventDefault();
+      lenis.scrollTo(0, { duration: 1.6 });
+    });
+    /* Keyboard navigation */
+    let currentSlide = 1;
+    document.addEventListener('keydown', (e) => {
+      const vh = window.innerHeight;
+      if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        const next = Math.min(currentSlide + 1, slides.length);
+        lenis.scrollTo((next - 1) * vh, { duration: 1.4 });
+      }
+      if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault();
+        const prev = Math.max(currentSlide - 1, 1);
+        lenis.scrollTo((prev - 1) * vh, { duration: 1.4 });
+      }
+      if (e.key === 'Home') { e.preventDefault(); lenis.scrollTo(0); }
+      if (e.key === 'End')  { e.preventDefault(); lenis.scrollTo((slides.length - 1) * vh); }
+    });
+
+    /* Progress bar + active slide tracker */
+    function updateProgress() {
+      const scrollY = window.scrollY || window.pageYOffset;
+      const docH    = document.documentElement.scrollHeight - window.innerHeight;
+      const pct     = (scrollY / docH) * 100;
+      progressFill.style.width = pct + '%';
+    }
+    window.addEventListener('scroll', updateProgress);
+    updateProgress();
+
+    /* Active slide tracker — derives current slide from scrollY since
+       sticky-stacked slides all overlap at the viewport top. */
+    function updateActiveSlide() {
+      const scrollY = window.scrollY || window.pageYOffset;
+      const vh      = window.innerHeight;
+      // Each slide occupies vh of scroll real estate. Slide N is "active"
+      // when scrollY is in [N*vh - vh/2, N*vh + vh/2).
+      const idx = Math.min(slides.length, Math.max(1, Math.round(scrollY / vh) + 1));
+      if (idx === currentSlide) return;
+      currentSlide = idx;
+      counterEl.textContent = String(idx).padStart(2, '0');
+      dots.forEach((d) => d.classList.toggle('is-active', parseInt(d.dataset.slide, 10) === idx));
+    }
+    window.addEventListener('scroll', updateActiveSlide);
+    updateActiveSlide();
+
+    /* ============================================
+       DECK STACK: ENTRANCE + PARALLAX DEPTH
+       With position:sticky, each slide pins for 100vh while
+       the next slide rises up to cover it. We use this dual
+       behavior to:
+       1. Trigger entrance reveals when a slide pins (top:0)
+       2. Scrub a "depth" effect (scale + brightness fade)
+          on each slide as the NEXT slide covers it.
+    ============================================ */
+    slides.forEach((slide, slideIdx) => {
+      const reveals = slide.querySelectorAll('.reveal > span');
+      const fades   = slide.querySelectorAll('.fade-up');
+
+      // STATIC_MODE: skip everything, leave visible
+      if (STATIC_MODE) return;
+
+      // Set explicit initial state via gsap.set so animations always have a baseline
+      if (reveals.length) gsap.set(reveals, { y: '110%' });
+      if (fades.length)   gsap.set(fades,   { opacity: 0, y: 30 });
+
+      // Slide 1 (hero) gets its own timeline on window.load — skip ScrollTrigger entrance
+      if (slideIdx > 0) {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: slide,
+            start: 'top 90%',
+            toggleActions: 'play none none reverse',
+          },
+          defaults: { ease: 'expo.out' },
+        });
+
+        if (reveals.length) {
+          tl.to(reveals, {
+            y: '0%',
+            duration: 1.4,
+            stagger: 0.12,
+          }, 0);
+        }
+        if (fades.length) {
+          tl.to(fades, {
+            opacity: 1,
+            y: 0,
+            duration: 1.2,
+            stagger: 0.08,
+          }, reveals.length ? 0.35 : 0);
+        }
+      }
+
+      // Parallax depth: as the NEXT slide rises to cover this one, dim
+      // this slide so it feels like it's receding into the background.
+      // We deliberately do NOT scale or translate the slide — that would
+      // shrink its bounding box and reveal the body background as a
+      // visible gap. Depth comes entirely from:
+      //   (a) brightness fade on the outgoing slide (here)
+      //   (b) the top box-shadow on the rising slide (.slide CSS)
+      // Uses absolute scroll positions because sticky-positioned
+      // triggers confuse ScrollTrigger's auto-calculation.
+      // IMPORTANT: must use fromTo with an explicit `from` state — GSAP
+      // cannot interpolate `filter: none → brightness(x)` and defaults
+      // the start to brightness(0), which makes slides flash black
+      // mid-transition.
+      if (slideIdx < slides.length - 1) {
+        const vh = () => window.innerHeight;
+        gsap.fromTo(slide,
+          { filter: 'brightness(1) saturate(1)' },
+          {
+            filter: 'brightness(0.55) saturate(0.85)',
+            ease: 'none',
+            scrollTrigger: {
+              start: () => (slideIdx + 1) * vh() - vh() * 0.6,
+              end:   () => (slideIdx + 1) * vh() - vh() * 0.05,
+              scrub: 0.5,
+              invalidateOnRefresh: true,
+            },
+          }
+        );
+      }
+    });
+
+    /* ============================================
+       NUMBER COUNTERS (Slide 2, Slide 9)
+    ============================================ */
+    document.querySelectorAll('[data-counter]').forEach((el) => {
+      const target = parseFloat(el.dataset.counter);
+      const sup = el.querySelector('sup');
+      const supHTML = sup ? sup.outerHTML : '';
+      const obj = { val: 0 };
+
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 80%',
+        once: true,
+        onEnter: () => {
+          gsap.to(obj, {
+            val: target,
+            duration: 2.2,
+            ease: 'power3.out',
+            onUpdate: () => {
+              el.innerHTML = Math.round(obj.val).toLocaleString() + supHTML;
+            },
+          });
+        },
+      });
+    });
+
+    /* ============================================
+       SLIDE 7 TIMELINE: line draws on enter
+    ============================================ */
+    const timelineTrack = document.getElementById('timelineTrack');
+    if (timelineTrack) {
+      ScrollTrigger.create({
+        trigger: timelineTrack,
+        start: 'top 70%',
+        once: true,
+        onEnter: () => {
+          timelineTrack.classList.add('is-drawn');
+          // Stagger active dots
+          const steps = timelineTrack.querySelectorAll('.timeline-step');
+          steps.forEach((s, i) => {
+            setTimeout(() => s.classList.add('is-active'), 600 + i * 350);
+          });
+        },
+      });
+    }
+
+    /* ============================================
+       SLIDE 10 PRICING: cards slide in from sides
+    ============================================ */
+    if (!STATIC_MODE) {
+      const pricingPopular = document.querySelector('.pricing-card--popular');
+      const pricingAlt     = document.querySelector('.pricing-card:not(.pricing-card--popular)');
+      if (pricingPopular && pricingAlt) {
+        // Override the default fade-up for these two cards —
+        // they slide in from opposite sides instead.
+        gsap.set(pricingPopular, { opacity: 0, x: -80 });
+        gsap.set(pricingAlt,     { opacity: 0, x: 80 });
+
+        ScrollTrigger.create({
+          trigger: '.slide--pricing',
+          start: 'top 80%',
+          once: true,
+          onEnter: () => {
+            gsap.to(pricingPopular, {
+              opacity: 1, x: 0,
+              duration: 1.2,
+              ease: 'expo.out',
+            });
+            gsap.to(pricingAlt, {
+              opacity: 1, x: 0,
+              duration: 1.2,
+              delay: 0.15,
+              ease: 'expo.out',
+            });
+          },
+        });
+      }
+    }
+
+    /* ============================================
+       HERO VISUAL PARALLAX
+    ============================================ */
+    const heroVisual = document.querySelector('.hero-visual__img');
+    if (heroVisual) {
+      gsap.to(heroVisual, {
+        yPercent: 12,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.slide--hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1,
+        },
+      });
+    }
+
+    /* ============================================
+       HERO DECOR PARALLAX (big "01")
+    ============================================ */
+    const heroDecor = document.querySelector('.hero-decor');
+    if (heroDecor) {
+      gsap.to(heroDecor, {
+        yPercent: -30,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.slide--hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1.2,
+        },
+      });
+    }
+
+    /* ============================================
+       FLOATING PARTICLES (Thanks slide)
+    ============================================ */
+    function spawnParticles(container, count) {
+      if (!container) return;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const x = Math.random() * 100;
+        const y = Math.random() * 100;
+        const size = Math.random() * 2 + 1;
+        p.style.left = x + '%';
+        p.style.top  = y + '%';
+        p.style.width  = size + 'px';
+        p.style.height = size + 'px';
+        container.appendChild(p);
+
+        gsap.to(p, {
+          opacity: Math.random() * 0.7 + 0.3,
+          duration: Math.random() * 2 + 1.5,
+          repeat: -1,
+          yoyo: true,
+          delay: Math.random() * 3,
+          ease: 'sine.inOut',
+        });
+        gsap.to(p, {
+          y: (Math.random() - 0.5) * 80,
+          x: (Math.random() - 0.5) * 60,
+          duration: Math.random() * 6 + 6,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        });
+      }
+    }
+    spawnParticles(document.getElementById('thanksParticles'), 40);
+
+    /* Hero particles */
+    const heroSlide = document.querySelector('.slide--hero');
+    if (heroSlide) {
+      const heroParticles = document.createElement('div');
+      heroParticles.className = 'particles';
+      heroSlide.appendChild(heroParticles);
+      spawnParticles(heroParticles, 25);
+    }
+
+    /* Booster slide — golden dust that slowly rises */
+    function spawnRisingDust(container, count) {
+      if (!container) return;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        // Mix of tiny dots and a few bigger glowing ones
+        const isBig = Math.random() < 0.2;
+        const size = isBig ? (Math.random() * 4 + 4) : (Math.random() * 2.5 + 1.5);
+        p.style.width  = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left   = Math.random() * 100 + '%';
+        p.style.top    = Math.random() * 100 + '%';
+        if (isBig) {
+          p.style.boxShadow = '0 0 12px var(--gold-rich), 0 0 30px var(--gold-rich), 0 0 50px rgba(201, 168, 76, 0.3)';
+        }
+        container.appendChild(p);
+
+        // Brighter pulse for visibility
+        gsap.to(p, {
+          opacity: isBig ? (Math.random() * 0.4 + 0.5) : (Math.random() * 0.5 + 0.35),
+          duration: Math.random() * 2 + 1.5,
+          repeat: -1,
+          yoyo: true,
+          delay: Math.random() * 4,
+          ease: 'sine.inOut',
+        });
+
+        // Slow upward drift + slight horizontal sway
+        const dur = Math.random() * 10 + 10;
+        gsap.to(p, {
+          y: -(Math.random() * 250 + 100),
+          x: (Math.random() - 0.5) * 80,
+          duration: dur,
+          repeat: -1,
+          ease: 'none',
+          delay: Math.random() * dur,
+        });
+      }
+    }
+    spawnRisingDust(document.getElementById('boosterParticles'), 80);
+
+    /* ============================================
+       INITIAL HERO ANIMATIONS (no scroll trigger)
+    ============================================ */
+    window.addEventListener('load', () => {
+      if (!STATIC_MODE) {
+        const heroReveals = document.querySelectorAll('.slide--hero .reveal > span');
+        const heroFades   = document.querySelectorAll('.slide--hero .fade-up');
+
+        const heroTL = gsap.timeline({ defaults: { ease: 'expo.out' } });
+        heroTL
+          .to(heroReveals, { y: '0%', duration: 1.6, stagger: 0.15 }, 0.3)
+          .to(heroFades,   { opacity: 1, y: 0, duration: 1.4, stagger: 0.12 }, 0.8);
+      }
+
+      ScrollTrigger.refresh();
+
+      // Honor ?slide=N — scroll to that slide (in static mode, instant)
+      if (TARGET_SLIDE >= 1 && TARGET_SLIDE <= 10) {
+        const target = document.getElementById(`slide-${TARGET_SLIDE}`);
+        if (target) {
+          if (STATIC_MODE) {
+            window.scrollTo({ top: target.offsetTop, behavior: 'instant' });
+          } else {
+            setTimeout(() => lenis.scrollTo(target, { duration: 1.6 }), 800);
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
